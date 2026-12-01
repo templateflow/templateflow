@@ -10,7 +10,7 @@ on:
 
 jobs:
   verify_s3:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v6
