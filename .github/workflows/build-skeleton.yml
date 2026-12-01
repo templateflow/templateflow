@@ -87,14 +87,16 @@ jobs:
         repository: templateflow/www.templateflow.org
         path: gh-pages
         ssh-key: "${{ secrets.NIPREPS_DEPLOY }}"
-    - name: Update skeleton tree for website
+    - name: Update the archive state for the website
+      # The website rebuilds its template gallery on every push to its master branch
       run: |
         git config --global user.name "templateflow-bot"
         git config --global user.email "nipreps@gmail.com"
-        cd /home/runner/work/templateflow/templateflow/gh-pages
-        python gen_tree.py /tmp/resources/templateflow-skel.zip docs/assets/templateflow.json
-        if [[ "$( git diff --exit-code )" != "" ]]; then
-          git add docs/assets/templateflow.json
-          git commit -m "auto: update JSON tree"
+        mkdir -p gh-pages/docs/assets
+        python3 .github/scripts/archive-state.py . > gh-pages/docs/assets/archive-state.json
+        cd gh-pages
+        git add docs/assets/archive-state.json
+        if ! git diff --cached --quiet; then
+          git commit -m "auto: update archive state"
           git push origin HEAD:master
         fi
