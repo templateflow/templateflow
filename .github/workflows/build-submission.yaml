@@ -8,11 +8,11 @@ on:
 jobs:
   New-Submission:
     if: "startsWith(github.event.head_commit.message, 'Merge pull request')"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
-    - uses: actions/checkout@v2
-    - name: Extract the new template ID and OSF project
+    - uses: actions/checkout@v7
+    - name: Extract the new template ID
       run: |
         HEAD_BRANCH=$( git log -m -1 --name-only | grep "Merge pull" | sed 's+^ *Merge pull request #[0-9]* from .*/pr/++g' )
         if [[ "$HEAD_BRANCH" == "" ]]; then
@@ -21,7 +21,6 @@ jobs:
         fi
         echo "Starting intake of ${HEAD_BRANCH}"
         TEMPLATE_ID=${HEAD_BRANCH#*/}
-        OSF_PROJECT=${HEAD_BRANCH%/*}
 
         echo "TEMPLATE_ID=${TEMPLATE_ID}" >> ${GITHUB_ENV}
     - name: "Run intake action"
@@ -31,8 +30,6 @@ jobs:
         GITHUB_USER: nipreps-bot
         GITHUB_TOKEN: ${{ secrets.NIPREPS_BOT_PAT }}
         DATALAD_github_token: ${{ secrets.NIPREPS_BOT_PAT }}
-        OSF_PASSWORD: ${{ secrets.OSF_PASSWORD }}
-        OSF_USERNAME: ${{ secrets.OSF_USERNAME }}
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         GIN_TOKEN: ${{ secrets.GIN_TOKEN }}
