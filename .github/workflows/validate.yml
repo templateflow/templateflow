@@ -25,6 +25,9 @@ jobs:
           submodules: true
       - name: Setup uv
         uses: astral-sh/setup-uv@v7
+        with:
+          # The cache's file search trips on the templates' (broken) annex symlinks
+          enable-cache: false
       - name: Install tfmanager
         run: |
           uv tool install --python 3.12 \
