@@ -1,8 +1,8 @@
 # Rebuild the previews (templateflow/intake-previews) when an intake pull request changes.
 #
 # pull_request_target runs this file from the base branch (tpl-intake), never from the pull
-# request: nothing from
-# the proposal is checked out or read. Only the pull request number is passed on.
+# request: nothing from the proposal is checked out or read. Only the pull request number is
+# passed on.
 #
 # Needs the intake GitHub App: variable INTAKE_APP_CLIENT_ID and secret INTAKE_APP_KEY.
 
