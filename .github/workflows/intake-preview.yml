@@ -3,7 +3,7 @@
 # pull_request_target runs this file from master, never from the pull request: nothing from
 # the proposal is checked out or read. Only the pull request number is passed on.
 #
-# Needs the intake GitHub App: variable INTAKE_APP_ID and secret INTAKE_APP_KEY.
+# Needs the intake GitHub App: variable INTAKE_APP_CLIENT_ID and secret INTAKE_APP_KEY.
 
 name: Intake preview
 
@@ -17,13 +17,13 @@ permissions: {}
 
 jobs:
   dispatch:
-    if: vars.INTAKE_APP_ID != ''
+    if: vars.INTAKE_APP_CLIENT_ID != ''
     runs-on: ubuntu-26.04
     steps:
     - uses: actions/create-github-app-token@v3
       id: app
       with:
-        app-id: ${{ vars.INTAKE_APP_ID }}
+        client-id: ${{ vars.INTAKE_APP_CLIENT_ID }}
         private-key: ${{ secrets.INTAKE_APP_KEY }}
         owner: templateflow
         repositories: intake-previews
