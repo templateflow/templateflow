@@ -1,12 +1,28 @@
 name: Update Archive
 
+# Builds the skeletons (.github/scripts/build-skeletons.py) and commits them to the
+# Python client when their names or contents change:
+#   templateflow-skel.{zip,md5}     legacy skeleton, read by released clients
+#   templateflow-skel-v2.{zip,md5}  v2 skeleton, for client 26.0
+# Pull requests that change the scripts or this workflow build them without committing.
+
 on:
   push:
     paths-ignore:
       - '.github/**'
     branches: [ master ]
     tags: [ '*' ]
+  pull_request:
+    branches: [ master ]
+    paths:
+      - '.github/scripts/**'
+      - '.github/workflows/build-skeleton.yml'
   workflow_dispatch:
+
+# Runs commit to the Python client: one at a time
+concurrency:
+  group: skeletons-${{ github.event_name == 'pull_request' && github.ref || 'master' }}
+  cancel-in-progress: false
 
 jobs:
   skeleton:
@@ -15,62 +31,66 @@ jobs:
 
     steps:
     - uses: actions/checkout@v6
-    - name: Setup uv
-      uses: astral-sh/setup-uv@v7
-    - name: Install dependencies
-      run: |
-        uv tool install git-annex
-        uv tool install datalad
-        git annex version | head -n1
-        datalad --version
-    - name: Pacify DataLad about git config
-      run: |
-        git config --global user.name "GitHub Action"
-        git config --global user.email "nipreps@gmail.com"
-    - name: Install all datasets
-      run: |
-        datalad install -r tpl-*/
-    - name: Generate skeleton
-      run: |
-        find . -type d -not -path "*/\.*" -exec mkdir -p /tmp/skel/{} \;
-        for i in $( find . -type f -not -path "*/\.*" ); do cp $i /tmp/skel/${i:2}; done
-        find . -type l -not -path "*/\.*" -exec touch /tmp/skel/{} \;
-        cd /tmp/skel
-        mkdir -p /tmp/resources
-        zip -r /tmp/resources/templateflow-skel.zip */
-        find . -type f -exec md5sum {} \; | sort -k 2 | md5sum > /tmp/resources/templateflow-skel.md5
-    - name: Save new skeleton
-      uses: actions/upload-artifact@v6
       with:
-        name: templateflow-skel
-        path: /tmp/resources/templateflow-skel.zip
-    - name: Save new skeleton checksum
-      uses: actions/upload-artifact@v6
-      with:
-        name: templateflow-skel.md5
-        path: /tmp/resources/templateflow-skel.md5
+        # The templates' git repositories (annexed content is not needed), with history:
+        # files removed from a template (n/a in renames.tsv) keep their last version
+        submodules: true
+        fetch-depth: 0
     - name: Checkout the Python client
       uses: actions/checkout@v6
       with:
         repository: templateflow/python-client
         path: python-client
-        ssh-key: "${{ secrets.NIPREPS_DEPLOY }}"
-    - name: Update skeleton in Python client
+        ssh-key: "${{ github.event_name != 'pull_request' && secrets.NIPREPS_DEPLOY || '' }}"
+    - name: Test the scripts
+      run: python3 -m unittest discover -s .github/scripts/tests
+    - name: Build the skeletons
+      id: build
+      run: |
+        conf=python-client/templateflow/conf
+        args=(--previous "$conf/templateflow-skel.zip")
+        if [ -f "$conf/templateflow-skel-v2.zip" ]; then
+          args+=(--previous-v2 "$conf/templateflow-skel-v2.zip")
+        fi
+        python3 .github/scripts/build-skeletons.py . /tmp/resources "${args[@]}" | tee /tmp/build.json
+        summary=$(tail -n 1 /tmp/build.json)
+        echo "legacy=$(jq -r .legacy_changed <<< "$summary")" >> "$GITHUB_OUTPUT"
+        echo "v2=$(jq -r .v2_changed <<< "$summary")" >> "$GITHUB_OUTPUT"
+    - name: Save the skeletons
+      uses: actions/upload-artifact@v6
+      with:
+        name: templateflow-skeletons
+        path: /tmp/resources/
+    - name: Update the skeletons in the Python client
+      if: >-
+        github.event_name != 'pull_request' &&
+        (steps.build.outputs.legacy == 'true' || steps.build.outputs.v2 == 'true')
+      env:
+        LEGACY: ${{ steps.build.outputs.legacy }}
+        V2: ${{ steps.build.outputs.v2 }}
       run: |
         git config --global user.name "templateflow-bot"
         git config --global user.email "nipreps@gmail.com"
-        cd /home/runner/work/templateflow/templateflow/python-client
-        cp /tmp/resources/templateflow-skel.{zip,md5} templateflow/conf/
-        git add templateflow/conf/templateflow-skel.{zip,md5}
-        git commit -m "auto: Update S3 skeleton file and checksum [skip ci]"
+        cd python-client
+        if [ "$LEGACY" = true ]; then
+          cp /tmp/resources/templateflow-skel.{zip,md5} templateflow/conf/
+        fi
+        if [ "$V2" = true ]; then
+          cp /tmp/resources/templateflow-skel-v2.{zip,md5} templateflow/conf/
+        fi
+        git add templateflow/conf/templateflow-skel*.zip templateflow/conf/templateflow-skel*.md5
+        git commit -m "auto: Update S3 skeleton file and checksum [skip ci]" \
+                   -m "Built from templateflow/templateflow@${GITHUB_SHA}."
         git push origin HEAD:master
     - name: Checkout www.templateflow.org
+      if: github.event_name != 'pull_request'
       uses: actions/checkout@v6
       with:
         repository: templateflow/www.templateflow.org
         path: gh-pages
         ssh-key: "${{ secrets.NIPREPS_DEPLOY }}"
     - name: Update the archive state for the website
+      if: github.event_name != 'pull_request'
       # The website rebuilds its template gallery on every push to its master branch
       run: |
         git config --global user.name "templateflow-bot"

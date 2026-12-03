@@ -1,0 +1,55 @@
+# Files that released clients list but S3 no longer serves, accepted as lost.
+#
+# They were removed from their templates between 2019 and 2022, before the template
+# action kept old S3 keys (.renames.tsv), and only 0.x clients list them. Decided on
+# 2026-12-02 not to restore them. check-s3.py --clients ignores these paths; any other
+# path a released client lists must be on S3.
+#
+# One path per line, followed by the releases that list it.
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_from-MNIInfant_mode-image_xfm.mat  # 0.4.1rc4 to 0.6.0rc1
+tpl-MouseIn/tpl-MouseIn_res-2_T1map.nii.gz  # 0.8.0
+tpl-MouseIn/tpl-MouseIn_res-2_UNIT1.nii.gz  # 0.8.0
+tpl-MouseIn/tpl-MouseIn_res-2_atlas-CCFv3_desc-DC_dseg.nii.gz  # 0.8.0
+tpl-MouseIn/tpl-MouseIn_res-2_desc-CSF_mask.nii.gz  # 0.8.0
+tpl-MouseIn/tpl-MouseIn_res-2_desc-CSF_probseg.nii.gz  # 0.8.0
+tpl-MouseIn/tpl-MouseIn_res-2_desc-GM_probseg.nii.gz  # 0.8.0
+tpl-MouseIn/tpl-MouseIn_res-2_desc-WM_probseg.nii.gz  # 0.8.0
+tpl-MouseIn/tpl-MouseIn_res-2_desc-brain_mask.nii.gz  # 0.8.0
+tpl-MouseIn/tpl-MouseIn_res-2_inv-1_MP2RAGE.nii.gz  # 0.8.0
+tpl-MouseIn/tpl-MouseIn_res-2_inv-2_MP2RAGE.nii.gz  # 0.8.0
+tpl-fsLR/tpl-fsLR_hemi-L_den-164k_midthickness.surf.gii  # 0.4.2rc1 to 0.5.0rc1
+tpl-fsLR/tpl-fsLR_hemi-L_den-164k_nomedialwall.surf.gii  # 0.0.5 to 0.4.1
+tpl-fsLR/tpl-fsLR_hemi-L_den-32k_midthickness.surf.gii  # 0.4.2rc1 to 0.5.0rc1
+tpl-fsLR/tpl-fsLR_hemi-L_den-32k_nomedialwall.surf.gii  # 0.0.5 to 0.4.1
+tpl-fsLR/tpl-fsLR_hemi-L_den-59k_midthickness.surf.gii  # 0.4.2rc1 to 0.5.0rc1
+tpl-fsLR/tpl-fsLR_hemi-L_den-59k_nomedialwall.surf.gii  # 0.0.5 to 0.4.1
+tpl-fsLR/tpl-fsLR_hemi-R_den-164k_midthickness.surf.gii  # 0.4.2rc1 to 0.5.0rc1
+tpl-fsLR/tpl-fsLR_hemi-R_den-164k_nomedialwall.surf.gii  # 0.0.5 to 0.4.1
+tpl-fsLR/tpl-fsLR_hemi-R_den-32k_midthickness.surf.gii  # 0.4.2rc1 to 0.5.0rc1
+tpl-fsLR/tpl-fsLR_hemi-R_den-32k_nomedialwall.surf.gii  # 0.0.5 to 0.4.1
+tpl-fsLR/tpl-fsLR_hemi-R_den-59k_midthickness.surf.gii  # 0.4.2rc1 to 0.5.0rc1
+tpl-fsLR/tpl-fsLR_hemi-R_den-59k_nomedialwall.surf.gii  # 0.0.5 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-01_desc-aseg_dseg.nii.gz  # 0.0.5 to 0.4.1rc3
+tpl-fsLR/tpl-fsLR_res-01_space-MNI152NLin6Asym_T1w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-01_space-MNI152NLin6Asym_T2w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-01_space-MNI152NLin6Asym_desc-brain_T1w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-01_space-MNI152NLin6Asym_desc-brain_T2w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-01_space-MNI152NLin6Asym_desc-brain_mask.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-02_desc-aseg_dseg.nii.gz  # 0.0.5 to 0.4.1rc3
+tpl-fsLR/tpl-fsLR_res-02_space-MNI152NLin6Asym_T1w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-02_space-MNI152NLin6Asym_T2w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-02_space-MNI152NLin6Asym_desc-aseg_dseg.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-02_space-MNI152NLin6Asym_desc-dilBrain_mask.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-03_space-MNI152NLin6Asym_T1w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-03_space-MNI152NLin6Asym_T2w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-03_space-MNI152NLin6Asym_desc-brain_T1w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-03_space-MNI152NLin6Asym_desc-brain_T2w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-03_space-MNI152NLin6Asym_desc-brain_mask.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-04_space-MNI152NLin6Asym_T1w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-04_space-MNI152NLin6Asym_T2w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-04_space-MNI152NLin6Asym_desc-brain_T1w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-04_space-MNI152NLin6Asym_desc-brain_T2w.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-04_space-MNI152NLin6Asym_desc-brain_mask.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_res-05_space-MNI152NLin6Asym_desc-aseg_dseg.nii.gz  # 0.4.1rc4 to 0.4.1
+tpl-fsLR/tpl-fsLR_space-fsaverage_hemi-L_den-164k_midthickness.surf.gii  # 0.4.2rc1 to 0.5.0rc1
+tpl-fsLR/tpl-fsLR_space-fsaverage_hemi-R_den-164k_midthickness.surf.gii  # 0.4.2rc1 to 0.5.0rc1
