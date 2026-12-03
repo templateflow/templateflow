@@ -30,7 +30,7 @@ jobs:
           enable-cache: false
       - name: Install tfmanager
         run: |
-          uv tool install --python 3.12 \
+          uv tool install --python 3.13 \
             "tfmanager @ git+https://github.com/templateflow/python-manager.git@26.0.0rc4"
           tfmgr --version
       - name: Validate
