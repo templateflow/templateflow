@@ -1,2 +1,13 @@
 old_path	new_path
+tpl-MNIInfant/cohort-1/tpl-MNIInfant_cohort-1_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-1/tpl-MNIInfant_cohort-1_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-10/tpl-MNIInfant_cohort-10_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-10/tpl-MNIInfant_cohort-10_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-11/tpl-MNIInfant_cohort-11_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-11/tpl-MNIInfant_cohort-11_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-2/tpl-MNIInfant_cohort-2_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-2/tpl-MNIInfant_cohort-2_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-3/tpl-MNIInfant_cohort-3_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-3/tpl-MNIInfant_cohort-3_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-4/tpl-MNIInfant_cohort-4_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-4/tpl-MNIInfant_cohort-4_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-5/tpl-MNIInfant_cohort-5_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-5/tpl-MNIInfant_cohort-5_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-6/tpl-MNIInfant_cohort-6_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-6/tpl-MNIInfant_cohort-6_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-7/tpl-MNIInfant_cohort-7_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-7/tpl-MNIInfant_cohort-7_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-8/tpl-MNIInfant_cohort-8_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-8/tpl-MNIInfant_cohort-8_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MNIInfant/cohort-9/tpl-MNIInfant_cohort-9_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-9/tpl-MNIInfant_cohort-9_from-MNI152NLin6Asym_mode-image_xfm.h5
 tpl-fsaverage/tpl-fsaverage_dseg.tsv	tpl-fsaverage/tpl-fsaverage_seg-aparc_dseg.tsv
