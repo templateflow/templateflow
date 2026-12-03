@@ -1,9 +1,17 @@
 name: Check and verify files are available on S3
 
+# .github/scripts/check-s3.py compares the public bucket listing with every file of the
+# Archive, the old paths of renames.tsv, and the skeletons of released clients.
+
 on:
   push:
     branches: [ master ]
     tags: [ '*' ]
+  pull_request:
+    branches: [ master ]
+    paths:
+      - '.github/scripts/**'
+      - '.github/workflows/check-s3.yml'
   schedule:
     - cron: '0 9 * * 0'  # Every Sunday at 9 AM UTC
   workflow_dispatch:
@@ -15,26 +23,21 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          # The templates' git repositories; annexed content is not needed
+          submodules: true
+      - name: Checkout the Python client (skeletons of released clients)
+        uses: actions/checkout@v6
+        with:
+          repository: templateflow/python-client
+          path: python-client
           fetch-depth: 0
-      - name: Setup uv
-        uses: astral-sh/setup-uv@v7
-      - name: Install tools
-        run: |
-          uv tool install git-annex
-          uv tool install datalad
-      - name: git identification
-        run: |
-          git config --global user.name "GitHub Action"
-          git config --global user.email "nipreps@gmail.com"
-      - name: Install all datasets
-        run: uvx datalad install -r .
+      - name: Test the scripts
+        run: python3 -m unittest discover -s .github/scripts/tests
       - name: Check S3 files
         id: s3check
-        run: uv run .github/scripts/check-s3.py
-        env:
-          CONCURRENT_REQUESTS: 50
+        run: python3 .github/scripts/check-s3.py . --clients python-client
       - name: Open issue on S3 errors
-        if: failure() && steps.s3check.outcome == 'failure'
+        if: failure() && steps.s3check.outcome == 'failure' && github.event_name != 'pull_request'
         uses: actions/github-script@v8
         env:
           S3_ERRORS: ${{ steps.s3check.outputs.errors }}
