@@ -1,0 +1,2 @@
+old_path	new_path
+tpl-fsaverage/tpl-fsaverage_dseg.tsv	tpl-fsaverage/tpl-fsaverage_seg-aparc_dseg.tsv
