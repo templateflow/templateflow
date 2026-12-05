@@ -198,6 +198,49 @@ class SkeletonTest(unittest.TestCase):
         self.assertIn('tpl-A/tpl-A_seg-aparc_dseg.tsv', legacy)
         self.assertNotIn('tpl-A/tpl-A_dseg.tsv', legacy)
 
+    def test_merged_renames_keep_every_old_name(self):
+        """Two old names of one file (a copy merged into it) both stay listed."""
+        self.archive.commit_template(
+            'A',
+            {'tpl-A_res-01_desc-copy_T1w.nii.gz': T1W},
+            annexed=('tpl-A_res-01_desc-copy_T1w.nii.gz',),
+        )
+        previous = self.build_previous()
+        self.archive.commit_template(
+            'A',
+            {
+                'tpl-A_res-01_T1w.nii.gz': None,
+                'tpl-A_res-01_desc-copy_T1w.nii.gz': None,
+                'tpl-A_res-1_T1w.nii.gz': T1W,
+            },
+            annexed=('tpl-A_res-1_T1w.nii.gz',),
+        )
+        self.rename(
+            'tpl-A/tpl-A_res-01_T1w.nii.gz\ttpl-A/tpl-A_res-1_T1w.nii.gz\n'
+            'tpl-A/tpl-A_res-01_desc-copy_T1w.nii.gz\ttpl-A/tpl-A_res-1_T1w.nii.gz\n'
+        )
+        summary, out = self.build(previous)
+        legacy = names(out / 'templateflow-skel.zip')
+        self.assertFalse(summary['legacy_changed'])
+        self.assertIn('tpl-A/tpl-A_res-01_T1w.nii.gz', legacy)
+        self.assertIn('tpl-A/tpl-A_res-01_desc-copy_T1w.nii.gz', legacy)
+        self.assertNotIn('tpl-A/tpl-A_res-1_T1w.nii.gz', legacy)
+
+    def test_merged_into_a_listed_file(self):
+        """A copy merged into a file that keeps its name stays listed, and so does the file."""
+        self.archive.commit_template('A', {'tpl-A_desc-copy_dseg.tsv': b'index\tname\n1\tx\n'})
+        previous = self.build_previous()
+        self.archive.commit_template('A', {'tpl-A_desc-copy_dseg.tsv': None})
+        self.rename('tpl-A/tpl-A_desc-copy_dseg.tsv\ttpl-A/tpl-A_dseg.tsv\n')
+        summary, out = self.build(previous)
+        legacy = names(out / 'templateflow-skel.zip')
+        self.assertFalse(summary['legacy_changed'])
+        self.assertIn('tpl-A/tpl-A_dseg.tsv', legacy)
+        self.assertEqual(
+            read(out / 'templateflow-skel.zip', 'tpl-A/tpl-A_desc-copy_dseg.tsv'),
+            b'index\tname\n1\tx\n',
+        )
+
     def test_removed_file_is_still_listed(self):
         self.archive.commit_template('A', {'tpl-A_dseg.tsv': None})
         self.rename('tpl-A/tpl-A_dseg.tsv\tn/a\n')
