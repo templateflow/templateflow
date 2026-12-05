@@ -8,7 +8,9 @@ as empty stubs. Clients extract it into TEMPLATEFLOW_HOME and download stubs fro
   released clients (25.x and older) read. Their ``update()`` only adds files, so a
   renamed file must keep the name they know: for every row of ``renames.tsv``, the
   legacy skeleton keeps listing the old path when the previous legacy skeleton did
-  (the template action keeps exporting that S3 key). Purged paths are dropped. Files
+  (the template action keeps exporting that S3 key). Several old names may point at one
+  file (a copy merged into it): each keeps it, and the new name is listed only if the
+  previous legacy skeleton listed it. Purged paths are dropped. Files
   only TemplateFlow 2.0 clients know (atlases and cohorts tables, atlas descriptions,
   ``docs/``) are left out. Without renames it lists exactly what the previous recipe
   (``datalad install -r``, ``find``, ``zip -r``) did, and its ``.md5`` is computed the
@@ -215,6 +217,8 @@ def legacy_tree(
 ) -> Tree:
     """The names released clients know (see the module docstring)."""
     files = {p: e for p, e in current.files.items() if not any(r.match(p) for r in V2_ONLY)}
+    targets = dict(files)
+    given = set()
     for old, new in renames:
         if new == 'purge' or old not in previous:
             continue
@@ -222,8 +226,13 @@ def legacy_tree(
             entry = last_version(root, old)
             if entry is not None:
                 files[old] = entry
-        elif new not in previous and new in files:
-            files[old] = files.pop(new)
+        elif new in targets:
+            # Every old name keeps the file; a new name stays out unless already listed
+            files[old] = targets[new]
+            if new not in previous:
+                given.add(new)
+    for new in given:
+        del files[new]
     dirs = {d for d in current.dirs if not any(r.match(d) for r in V2_ONLY)}
     for path in files:
         parts = path.split('/')[:-1]
