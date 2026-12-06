@@ -1,0 +1,31 @@
+template_id	description	species	license	cohorts	atlases
+tpl-dhcpAsym	Neonatal cortical surface atlas using Multimodal Surface Matching in the Developing Human Connectome Project (2018)	Homo sapiens	CC BY 4.0	9	n/a
+tpl-dhcpSym	dhcpSym spatiotemporal cortical surface atlas	Homo sapiens	CC BY 4.0	17	n/a
+tpl-dhcpVol	Unbiased and temporally consistent morphological atlas of neonatal brain development	Homo sapiens	CC-BY 4.0	9	n/a
+tpl-Fischer344	MRI-Derived Neuroanatomical Atlas of the Fischer 344 Rat Brain	Rattus norvegicus	CC-by-nc-sa-4.0 International	n/a	["v4"]
+tpl-fsaverage	FreeSurfer's fsaverage template	Homo sapiens	See LICENSE file	n/a	["Desikan2006", "Destrieux2005", "Destrieux2009", "Lausanne2018", "Sabuncu2011", "Schaefer2018", "Yeo2011", "brainnetome"]
+tpl-fsLR	HCP Pipelines' fsLR template	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI152Lin	Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI152NLin2009aAsym	ICBM 152 Nonlinear Asymmetrical template version 2009a	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI152NLin2009aSym	ICBM 152 Nonlinear Symmetrical template version 2009a	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI152NLin2009bAsym	ICBM 152 Nonlinear Asymmetrical template version 2009b	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI152NLin2009bSym	ICBM 152 Nonlinear Symmetrical template version 2009b	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI152NLin2009cAsym	ICBM 152 Nonlinear Asymmetrical template version 2009c	Homo sapiens	See LICENSE file	n/a	["DiFuMo", "HOCPA", "HOCPAL", "HOSPA", "MASSP20", "MIAL67ThalamicNuclei", "Schaefer2018"]
+tpl-MNI152NLin2009cSym	ICBM 152 Nonlinear Symmetrical template version 2009c	Homo sapiens	See LICENSE file	n/a	["CerebA", "CerebrA"]
+tpl-MNI152NLin6Asym	FSL's MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	["Buckner2011", "DiFuMo", "Diedrichsen2009", "HCP", "HOCPA", "HOCPAL", "HOSPA", "Schaefer2018"]
+tpl-MNI152NLin6Sym	ICBM 152 non-linear 6th Generation Symmetric Average Brain Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI305	MNI Average Brain (305 MRI) Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNIColin27	Colin 27 Average Brain, Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNIInfant	MNI Unbiased nonlinear Infant Atlases 0-4.5yr.	Homo sapiens	See LICENSE file	11	n/a
+tpl-MNIPediatricAsym	MNI's unbiased standard MRI template for pediatric data from the 4.5 to 18.5y age range	Homo sapiens	MIT-derived. See LICENSE file	6	n/a
+tpl-MouseIn	In Vivo MP2RAGE Templates of the C57Bl6/J Mouse Brain	Mus musculus	CC-by-nc-sa-4.0 International	n/a	["CCFv3"]
+tpl-NKI	ANTs' NKI-1 template	Homo sapiens	CC BY 4.0	n/a	n/a
+tpl-NMT31Sym	The NIMH Macaque Template v2 (NMT v2)	Macaca mulatta	Public Domain	n/a	["CHARM", "D99", "SARM"]
+tpl-OASIS30ANTs	OASIS30 - Generated with ANTs for MICCAI 2016	Homo sapiens	CC BY 4.0	n/a	n/a
+tpl-onavg	OpenNeuro Average (onavg) surface template	Homo sapiens	CC0	n/a	n/a
+tpl-PNC	Philadelphia Neurodevelopmental Cohort template	Homo sapiens	CC BY 4.0	n/a	n/a
+tpl-RESILIENT	Age-specific adult rat brain MRI templates and tissue probability maps	Rattus norvegicus	CC-BY-4.0 International	4	["WHS"]
+tpl-SUIT	Spatially Unbiased Infratentorial Template (SUIT)	Homo sapiens	See LICENSE file	n/a	["Buckner2011", "Diedrichsen2009"]
+tpl-UNCInfant	UNC Infant 0-1-2 Atlases	Homo sapiens	CC-BY	3	["AAL"]
+tpl-VALiDATe29	The VALiDATe29 MRI Based Multi-Channel Atlas of the Squirrel Monkey Brain	["Saimiri sciureus", "Saimiri boliviensis"]	CC-BY	n/a	["VALiDATe"]
+tpl-WHS	Waxholm Space atlas of the Sprague Dawley rat brain	Rattus norvegicus	CC-by-nc-sa-4.0 International	n/a	["v3"]
