@@ -4,6 +4,9 @@ name: Validate the Archive
 # Templates older than TemplateFlowVersion 2.0.0 are checked in legacy mode, where
 # naming problems are warnings. Images are not downloaded: names, layout, metadata,
 # tables, licenses and atlases are checked, not image content.
+#
+# The strict job previews TemplateFlow 2.0: every template checked with the 2.0 rules,
+# whatever its version. It never fails; its summary lists what the migration has left.
 
 on:
   push:
@@ -14,6 +17,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  TFMANAGER: "tfmanager @ git+https://github.com/templateflow/python-manager.git@26.0.0rc5"
 
 jobs:
   validate:
@@ -30,17 +36,40 @@ jobs:
           enable-cache: false
       - name: Install tfmanager
         run: |
-          uv tool install --python 3.13 \
-            "tfmanager @ git+https://github.com/templateflow/python-manager.git@26.0.0rc4"
+          uv tool install --python 3.13 "$TFMANAGER"
           tfmgr --version
       - name: Validate
         run: |
           set +e
-          tfmgr validate --format markdown -o validation.md .
+          tfmgr validate --archive --format markdown -o validation.md .
           status=$?
           cat validation.md >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" -ne 0 ]; then
             # Annotate the errors only (legacy warnings would flood the log)
-            tfmgr validate --format github . | grep '^::error'
+            tfmgr validate --archive --format github . | grep '^::error'
           fi
           exit "$status"
+
+  strict:
+    name: preview TemplateFlow 2.0 (strict, does not fail)
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - name: Install tfmanager
+        run: |
+          uv tool install --python 3.13 "$TFMANAGER"
+          tfmgr --version
+      - name: Validate in strict mode
+        run: |
+          set +e
+          tfmgr validate --mode strict --archive --format markdown -o strict.md .
+          echo "tfmgr validate --mode strict exited with $? (this job does not fail)"
+          cat strict.md >> "$GITHUB_STEP_SUMMARY"
+          exit 0
