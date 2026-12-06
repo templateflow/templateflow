@@ -1,10 +1,13 @@
 name: Update Archive
 
-# Builds the skeletons (.github/scripts/build-skeletons.py) and commits them to the
-# Python client when their names or contents change:
+# Generates the files of the Archive that follow its templates' metadata (tfmgr generate:
+# templates.tsv and dataset_description.json) and commits them when they change. Then
+# builds the skeletons (.github/scripts/build-skeletons.py) from that commit and commits
+# them to the Python client when their names or contents change:
 #   templateflow-skel.{zip,md5}     legacy skeleton, read by released clients
-#   templateflow-skel-v2.{zip,md5}  v2 skeleton, for client 26.0
-# Pull requests that change the scripts or this workflow build them without committing.
+#   templateflow-skel-v2.{zip,md5}  v2 skeleton, for client 26.0 (with templates.tsv)
+# Pull requests that change the scripts or this workflow check the generated files and
+# build the skeletons without committing.
 
 on:
   push:
@@ -28,6 +31,9 @@ jobs:
   skeleton:
 
     runs-on: ubuntu-26.04
+    permissions:
+      # The generated files are pushed with the job's token (a push that starts no workflow)
+      contents: write
 
     steps:
     - uses: actions/checkout@v6
@@ -36,6 +42,39 @@ jobs:
         # files removed from a template (n/a in renames.tsv) keep their last version
         submodules: true
         fetch-depth: 0
+    - name: Setup uv
+      uses: astral-sh/setup-uv@v7
+      with:
+        # The cache's file search trips on the templates' (broken) annex symlinks
+        enable-cache: false
+    - name: Install tfmanager
+      run: |
+        uv tool install --python 3.13 \
+          "tfmanager @ git+https://github.com/templateflow/python-manager.git@26.0.0rc5"
+        tfmgr --version
+    - name: Generate the files of the Archive
+      run: |
+        case "$GITHUB_EVENT_NAME:$GITHUB_REF" in
+          pull_request:*) tfmgr generate --check all . ; exit ;;
+          *:refs/heads/master) ;;
+          *) echo "Not master: the generated files are left as they are."; exit 0 ;;
+        esac
+        git config --global user.name "templateflow-bot"
+        git config --global user.email "nipreps@gmail.com"
+        for _ in 1 2 3; do
+          tfmgr generate all .
+          git add templates.tsv dataset_description.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "update: generated files of the Archive (tfmgr generate)"
+          git push origin HEAD:master && exit 0
+          # master moved since this run started: generate again from it
+          git fetch origin master
+          git reset --hard origin/master
+          git submodule update --init
+        done
+        exit 1
     - name: Checkout the Python client
       uses: actions/checkout@v6
       with:
@@ -56,6 +95,7 @@ jobs:
         summary=$(tail -n 1 /tmp/build.json)
         echo "legacy=$(jq -r .legacy_changed <<< "$summary")" >> "$GITHUB_OUTPUT"
         echo "v2=$(jq -r .v2_changed <<< "$summary")" >> "$GITHUB_OUTPUT"
+        echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
     - name: Save the skeletons
       uses: actions/upload-artifact@v6
       with:
@@ -68,6 +108,7 @@ jobs:
       env:
         LEGACY: ${{ steps.build.outputs.legacy }}
         V2: ${{ steps.build.outputs.v2 }}
+        BUILT_FROM: ${{ steps.build.outputs.commit }}
       run: |
         git config --global user.name "templateflow-bot"
         git config --global user.email "nipreps@gmail.com"
@@ -80,7 +121,7 @@ jobs:
         fi
         git add templateflow/conf/templateflow-skel*.zip templateflow/conf/templateflow-skel*.md5
         git commit -m "auto: Update S3 skeleton file and checksum [skip ci]" \
-                   -m "Built from templateflow/templateflow@${GITHUB_SHA}."
+                   -m "Built from templateflow/templateflow@${BUILT_FROM}."
         git push origin HEAD:master
     - name: Checkout www.templateflow.org
       if: github.event_name != 'pull_request'

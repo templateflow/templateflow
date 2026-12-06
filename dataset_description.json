@@ -1,6 +1,16 @@
 {
-  "BIDSVersion": "1.1.0",
-  "License": "See LICENSE file",
   "Name": "TemplateFlow",
-  "TemplateFlowVersion": "1.0.0"
+  "BIDSVersion": "1.11.0",
+  "DatasetType": "derivative",
+  "TemplateFlowVersion": "1.0.0",
+  "License": "LicenseRef-TemplateFlow-PerTemplate",
+  "GeneratedBy": [
+    {
+      "Name": "tfmanager",
+      "CodeURL": "https://github.com/templateflow/python-manager"
+    }
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1038/s41592-022-01681-2"
+  ]
 }
