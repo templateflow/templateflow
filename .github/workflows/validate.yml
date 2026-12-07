@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 env:
-  TFMANAGER: "tfmanager @ git+https://github.com/templateflow/python-manager.git@26.0.0rc5"
+  TFMANAGER: "tfmanager @ git+https://github.com/templateflow/python-manager.git@26.0.0rc7"
 
 jobs:
   validate:
