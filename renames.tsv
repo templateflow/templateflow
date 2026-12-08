@@ -1,5 +1,6 @@
 old_path	new_path
 tpl-MNI152NLin2009aAsym/tpl-MNI152NLin2009aAsym_res-1_desc-face_mask.nii.gz	tpl-MNI152NLin2009aAsym/tpl-MNI152NLin2009aAsym_res-4_desc-face_mask.nii.gz
+tpl-MNI152NLin2009aSym/tpl-MNI152NLin2009aSym_res-1_desc-face_mask.nii.gz	tpl-MNI152NLin2009aSym/tpl-MNI152NLin2009aSym_res-4_desc-face_mask.nii.gz
 tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_atlas-CerebA_dseg.tsv	n/a
 tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_res-1_atlas-CerebrA_dseg.nii.gz	tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_atlas-CerebrA_res-1_dseg.nii.gz
 tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_res-iso4mm_desc-face_mask.nii.gz	tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_res-4_desc-face_mask.nii.gz
