@@ -22,7 +22,7 @@ tpl-MouseIn	In Vivo MP2RAGE Templates of the C57Bl6/J Mouse Brain	Mus musculus	C
 tpl-NKI	ANTs' NKI-1 template	Homo sapiens	CC BY 4.0	n/a	n/a
 tpl-NMT31Sym	The NIMH Macaque Template v2 (NMT v2)	Macaca mulatta	Public Domain	n/a	["CHARM", "D99", "SARM"]
 tpl-OASIS30ANTs	OASIS30 - Generated with ANTs for MICCAI 2016	Homo sapiens	CC BY 4.0	n/a	n/a
-tpl-onavg	OpenNeuro Average (onavg) surface template	Homo sapiens	CC0	n/a	n/a
+tpl-onavg	OpenNeuro Average (onavg) surface template	Homo sapiens	CC0-1.0	n/a	n/a
 tpl-PNC	Philadelphia Neurodevelopmental Cohort template	Homo sapiens	CC BY 4.0	n/a	n/a
 tpl-RESILIENT	Age-specific adult rat brain MRI templates and tissue probability maps	Rattus norvegicus	CC-BY-4.0 International	4	["WHS"]
 tpl-SUIT	Spatially Unbiased Infratentorial Template (SUIT)	Homo sapiens	See LICENSE file	n/a	["Buckner2011", "Diedrichsen2009"]
