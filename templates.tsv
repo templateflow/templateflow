@@ -8,8 +8,8 @@ tpl-fsLR	HCP Pipelines' fsLR template	Homo sapiens	See LICENSE file	n/a	n/a
 tpl-MNI152Lin	Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
 tpl-MNI152NLin2009aAsym	ICBM 152 Nonlinear Asymmetrical template version 2009a	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
 tpl-MNI152NLin2009aSym	ICBM 152 Nonlinear Symmetrical template version 2009a	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
-tpl-MNI152NLin2009bAsym	ICBM 152 Nonlinear Asymmetrical template version 2009b	Homo sapiens	See LICENSE file	n/a	n/a
-tpl-MNI152NLin2009bSym	ICBM 152 Nonlinear Symmetrical template version 2009b	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI152NLin2009bAsym	ICBM 152 Nonlinear Asymmetrical template version 2009b	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
+tpl-MNI152NLin2009bSym	ICBM 152 Nonlinear Symmetrical template version 2009b	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
 tpl-MNI152NLin2009cAsym	ICBM 152 Nonlinear Asymmetrical template version 2009c	Homo sapiens	See LICENSE file	n/a	["DiFuMo", "HOCPA", "HOCPAL", "HOSPA", "MASSP20", "MIAL67ThalamicNuclei", "Schaefer2018"]
 tpl-MNI152NLin2009cSym	ICBM 152 Nonlinear Symmetrical template version 2009c	Homo sapiens	LicenseRef-HPND-MNI	n/a	["CerebrA"]
 tpl-MNI152NLin6Asym	FSL's MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	["Buckner2011", "DiFuMo", "Diedrichsen2009", "HCP", "HOCPA", "HOCPAL", "HOSPA", "Schaefer2018"]
