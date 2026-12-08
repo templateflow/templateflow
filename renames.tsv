@@ -13,6 +13,9 @@ tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_from-MNIInfant+6_xfm.h5	tpl-MNI152NLin6A
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_from-MNIInfant+7_xfm.h5	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_from-MNIInfant+7_mode-image_xfm.h5
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_from-MNIInfant+8_xfm.h5	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_from-MNIInfant+8_mode-image_xfm.h5
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_from-MNIInfant+9_xfm.h5	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_from-MNIInfant+9_mode-image_xfm.h5
+tpl-MNI305/tpl-MNI305_T1w.nii.gz	tpl-MNI305/tpl-MNI305_res-1_T1w.nii.gz
+tpl-MNI305/tpl-MNI305_desc-brain_mask.nii.gz	tpl-MNI305/tpl-MNI305_res-1_desc-brain_mask.nii.gz
+tpl-MNI305/tpl-MNI305_desc-head_mask.nii.gz	tpl-MNI305/tpl-MNI305_res-2_desc-head_mask.nii.gz
 tpl-MNIInfant/cohort-1/tpl-MNIInfant_cohort-1_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-1/tpl-MNIInfant_cohort-1_from-MNI152NLin6Asym_mode-image_xfm.h5
 tpl-MNIInfant/cohort-10/tpl-MNIInfant_cohort-10_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-10/tpl-MNIInfant_cohort-10_from-MNI152NLin6Asym_mode-image_xfm.h5
 tpl-MNIInfant/cohort-11/tpl-MNIInfant_cohort-11_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-11/tpl-MNIInfant_cohort-11_from-MNI152NLin6Asym_mode-image_xfm.h5
