@@ -32,3 +32,13 @@ tpl-MNIInfant/cohort-7/tpl-MNIInfant_cohort-7_from-MNI152NLin6Asym_xfm.h5	tpl-MN
 tpl-MNIInfant/cohort-8/tpl-MNIInfant_cohort-8_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-8/tpl-MNIInfant_cohort-8_from-MNI152NLin6Asym_mode-image_xfm.h5
 tpl-MNIInfant/cohort-9/tpl-MNIInfant_cohort-9_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-9/tpl-MNIInfant_cohort-9_from-MNI152NLin6Asym_mode-image_xfm.h5
 tpl-fsaverage/tpl-fsaverage_dseg.tsv	tpl-fsaverage/tpl-fsaverage_seg-aparc_dseg.tsv
+tpl-onavg/tpl-onavg_hemi-L_den-10k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-L_den-10k_desc-cortex_mask.label.gii
+tpl-onavg/tpl-onavg_hemi-L_den-164k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-L_den-164k_desc-cortex_mask.label.gii
+tpl-onavg/tpl-onavg_hemi-L_den-41k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-L_den-41k_desc-cortex_mask.label.gii
+tpl-onavg/tpl-onavg_hemi-R_den-10k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-R_den-10k_desc-cortex_mask.label.gii
+tpl-onavg/tpl-onavg_hemi-R_den-164k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-R_den-164k_desc-cortex_mask.label.gii
+tpl-onavg/tpl-onavg_hemi-R_den-41k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-R_den-41k_desc-cortex_mask.label.gii
+tpl-onavg/tpl-onavg_space-fsLR_hemi-L_den-10k_sphere.surf.gii	tpl-onavg/tpl-onavg_hemi-L_space-fsLR_den-10k_sphere.surf.gii
+tpl-onavg/tpl-onavg_space-fsLR_hemi-L_den-41k_sphere.surf.gii	tpl-onavg/tpl-onavg_hemi-L_space-fsLR_den-41k_sphere.surf.gii
+tpl-onavg/tpl-onavg_space-fsLR_hemi-R_den-10k_sphere.surf.gii	tpl-onavg/tpl-onavg_hemi-R_space-fsLR_den-10k_sphere.surf.gii
+tpl-onavg/tpl-onavg_space-fsLR_hemi-R_den-41k_sphere.surf.gii	tpl-onavg/tpl-onavg_hemi-R_space-fsLR_den-41k_sphere.surf.gii
