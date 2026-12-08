@@ -14,7 +14,7 @@ tpl-MNI152NLin2009cAsym	ICBM 152 Nonlinear Asymmetrical template version 2009c	H
 tpl-MNI152NLin2009cSym	ICBM 152 Nonlinear Symmetrical template version 2009c	Homo sapiens	LicenseRef-HPND-MNI	n/a	["CerebrA"]
 tpl-MNI152NLin6Asym	FSL's MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	["Buckner2011", "DiFuMo", "Diedrichsen2009", "HCP", "HOCPA", "HOCPAL", "HOSPA", "Schaefer2018"]
 tpl-MNI152NLin6Sym	ICBM 152 non-linear 6th Generation Symmetric Average Brain Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
-tpl-MNI305	MNI Average Brain (305 MRI) Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI305	MNI Average Brain (305 MRI) Stereotaxic Registration Model	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
 tpl-MNIColin27	Colin 27 Average Brain, Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
 tpl-MNIInfant	MNI Unbiased nonlinear Infant Atlases 0-4.5yr.	Homo sapiens	See LICENSE file	11	n/a
 tpl-MNIPediatricAsym	MNI's unbiased standard MRI template for pediatric data from the 4.5 to 18.5y age range	Homo sapiens	MIT-derived. See LICENSE file	6	n/a
