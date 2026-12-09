@@ -2,7 +2,7 @@ template_id	description	species	license	cohorts	atlases
 tpl-dhcpAsym	Neonatal cortical surface atlas using Multimodal Surface Matching in the Developing Human Connectome Project (2018)	Homo sapiens	CC BY 4.0	9	n/a
 tpl-dhcpSym	dhcpSym spatiotemporal cortical surface atlas	Homo sapiens	CC BY 4.0	17	n/a
 tpl-dhcpVol	Unbiased and temporally consistent morphological atlas of neonatal brain development	Homo sapiens	CC-BY 4.0	9	n/a
-tpl-Fischer344	MRI-Derived Neuroanatomical Atlas of the Fischer 344 Rat Brain	Rattus norvegicus	CC-by-nc-sa-4.0 International	n/a	["v4"]
+tpl-Fischer344	MRI-Derived Neuroanatomical Atlas of the Fischer 344 Rat Brain	Rattus norvegicus	CC-BY-4.0	n/a	["Goerzen2020"]
 tpl-fsaverage	FreeSurfer's fsaverage template	Homo sapiens	See LICENSE file	n/a	["Desikan2006", "Destrieux2005", "Destrieux2009", "Lausanne2018", "Sabuncu2011", "Schaefer2018", "Yeo2011", "brainnetome"]
 tpl-fsLR	HCP Pipelines' fsLR template	Homo sapiens	See LICENSE file	n/a	n/a
 tpl-MNI152Lin	Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
@@ -25,7 +25,7 @@ tpl-OASIS30ANTs	OASIS30 - Generated with ANTs for MICCAI 2016	Homo sapiens	CC BY
 tpl-onavg	OpenNeuro Average (onavg) surface template	Homo sapiens	CC0-1.0	n/a	n/a
 tpl-PNC	Philadelphia Neurodevelopmental Cohort template	Homo sapiens	CC BY 4.0	n/a	n/a
 tpl-RESILIENT	Age-specific adult rat brain MRI templates and tissue probability maps	Rattus norvegicus	CC-BY-4.0	4	n/a
-tpl-SUIT	Spatially Unbiased Infratentorial Template (SUIT)	Homo sapiens	See LICENSE file	n/a	["Buckner2011", "Diedrichsen2009"]
+tpl-SUIT	Spatially Unbiased Infratentorial Template (SUIT)	Homo sapiens	CC-BY-NC-3.0	n/a	["Buckner2011", "Diedrichsen2009"]
 tpl-UNCInfant	UNC Infant 0-1-2 Atlases	Homo sapiens	CC-BY	3	["AAL"]
 tpl-VALiDATe29	The VALiDATe29 MRI Based Multi-Channel Atlas of the Squirrel Monkey Brain	["Saimiri sciureus", "Saimiri boliviensis"]	CC-BY-4.0	n/a	["VALiDATe"]
 tpl-WHS	Waxholm Space atlas of the Sprague Dawley rat brain	Rattus norvegicus	CC-by-nc-sa-4.0 International	n/a	["v3"]
