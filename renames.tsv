@@ -64,6 +64,14 @@ tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-GM_probseg.nii.gz	tpl-RESILIE
 tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-WM_probseg.nii.gz	tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_res-1_label-WM_probseg.nii.gz
 tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-brain_T1w.nii.gz	tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_res-1_desc-brain_T1w.nii.gz
 tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-brain_mask.nii.gz	tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_res-1_desc-brain_mask.nii.gz
+tpl-SUIT/tpl-SUIT_T1w.nii.gz	tpl-SUIT/tpl-SUIT_res-1_T1w.nii.gz
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_res-1_dseg.nii.gz
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_stat-confidence_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_res-1_stat-confidence_statmap.nii.gz
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_dseg.nii.gz
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_stat-confidence_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_stat-confidence_statmap.nii.gz
+tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_res-1_dseg.nii.gz
+tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_probseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_res-1_probseg.nii.gz
+tpl-SUIT/tpl-SUIT_sulc.shape.gii	tpl-SUIT/tpl-SUIT_curv.shape.gii
 tpl-VALiDATe29/tpl-VALiDATe29_atlas-VALiDATe_dseg.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_atlas-VALiDATe_res-1_dseg.nii.gz
 tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_FA.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_FA.nii.gz
 tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_MD.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_MD.nii.gz
