@@ -26,6 +26,6 @@ tpl-onavg	OpenNeuro Average (onavg) surface template	Homo sapiens	CC0-1.0	n/a	n/
 tpl-PNC	Philadelphia Neurodevelopmental Cohort template	Homo sapiens	CC-BY-4.0	n/a	n/a
 tpl-RESILIENT	Age-specific adult rat brain MRI templates and tissue probability maps	Rattus norvegicus	CC-BY-4.0	4	n/a
 tpl-SUIT	Spatially Unbiased Infratentorial Template (SUIT)	Homo sapiens	CC-BY-NC-3.0	n/a	["Buckner2011", "Diedrichsen2009"]
-tpl-UNCInfant	UNC Infant 0-1-2 Atlases	Homo sapiens	CC-BY	3	["AAL"]
+tpl-UNCInfant	UNC Infant 0-1-2 Atlases	Homo sapiens	CC-BY-4.0	3	["AAL"]
 tpl-VALiDATe29	The VALiDATe29 MRI Based Multi-Channel Atlas of the Squirrel Monkey Brain	["Saimiri sciureus", "Saimiri boliviensis"]	CC-BY-4.0	n/a	["VALiDATe"]
-tpl-WHS	Waxholm Space atlas of the Sprague Dawley rat brain	Rattus norvegicus	CC-by-nc-sa-4.0 International	n/a	["v3"]
+tpl-WHS	Waxholm Space atlas of the Sprague Dawley rat brain	Rattus norvegicus	CC-BY-4.0	n/a	["Osen2019"]
