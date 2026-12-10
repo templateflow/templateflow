@@ -45,8 +45,8 @@ jobs:
         # Outside pull requests, a failure is checked again below before the job fails
         continue-on-error: ${{ github.event_name != 'pull_request' }}
         run: python3 .github/scripts/check-s3.py . --clients python-client
-      - name: Check S3 files again on the latest master
-        id: s3check
+      - name: Check out the latest master in 3 minutes
+        id: latest
         # Errors that only reflect a sync in progress (S3 ahead of the superdataset) are gone
         # once that sync has updated the superdataset; errors that remain are real.
         if: steps.s3first.outcome == 'failure' && github.event_name != 'pull_request'
@@ -58,8 +58,12 @@ jobs:
           git submodule update --init --force --depth=1
           git -C python-client fetch -q origin master
           git -C python-client checkout -q --detach FETCH_HEAD
-          echo "Checking superdataset $(git rev-parse --short HEAD), python-client $(git -C python-client rev-parse --short HEAD)"
-          python3 .github/scripts/check-s3.py . --clients python-client
+          echo "Superdataset $(git rev-parse --short HEAD), python-client $(git -C python-client rev-parse --short HEAD)"
+      - name: Check S3 files again
+        # Its own step, so that only the checker's result opens an issue (not the checkout's)
+        id: s3check
+        if: steps.latest.outcome == 'success'
+        run: python3 .github/scripts/check-s3.py . --clients python-client
       - name: Open issue on S3 errors
         if: failure() && steps.s3check.outcome == 'failure' && github.event_name != 'pull_request'
         uses: actions/github-script@v8
