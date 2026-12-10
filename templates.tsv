@@ -23,7 +23,7 @@ tpl-NKI	ANTs' NKI-1 template	Homo sapiens	CC-BY-4.0	n/a	n/a
 tpl-NMT31Sym	The NIMH Macaque Template v2 (NMT v2)	Macaca mulatta	Public Domain	n/a	["CHARM", "D99", "SARM"]
 tpl-OASIS30ANTs	OASIS30 - Generated with ANTs for MICCAI 2012	Homo sapiens	CC-BY-4.0	n/a	n/a
 tpl-onavg	OpenNeuro Average (onavg) surface template	Homo sapiens	CC0-1.0	n/a	n/a
-tpl-PNC	Philadelphia Neurodevelopmental Cohort template	Homo sapiens	CC BY 4.0	n/a	n/a
+tpl-PNC	Philadelphia Neurodevelopmental Cohort template	Homo sapiens	CC-BY-4.0	n/a	n/a
 tpl-RESILIENT	Age-specific adult rat brain MRI templates and tissue probability maps	Rattus norvegicus	CC-BY-4.0	4	n/a
 tpl-SUIT	Spatially Unbiased Infratentorial Template (SUIT)	Homo sapiens	CC-BY-NC-3.0	n/a	["Buckner2011", "Diedrichsen2009"]
 tpl-UNCInfant	UNC Infant 0-1-2 Atlases	Homo sapiens	CC-BY	3	["AAL"]
