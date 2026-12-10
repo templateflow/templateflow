@@ -147,6 +147,17 @@ tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_T2w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe2
 tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_mask.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_mask.nii.gz
 tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_FA.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-exvivo_FA.nii.gz
 tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_T1w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-exvivo_T1w.nii.gz
+tpl-WHS/tpl-WHS_res-1_T2star.nii.gz	tpl-WHS/tpl-WHS_res-1_T2starw.nii.gz
+tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-brain_mask.nii.gz	tpl-WHS/tpl-WHS_res-1_desc-v2brain_mask.nii.gz
+tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-cerebrum_dseg.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-cerebrum_dseg.nii.gz
+tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-cerebrum_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-cerebrum_mask.nii.gz
+tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-origBrain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-brain_mask.nii.gz
+tpl-WHS/tpl-WHS_res-1_atlas-v3_dseg.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_dseg.nii.gz
+tpl-WHS/tpl-WHS_res-2_T2star.nii.gz	tpl-WHS/tpl-WHS_res-2_T2starw.nii.gz
+tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-brain_mask.nii.gz	tpl-WHS/tpl-WHS_res-2_desc-v2brain_mask.nii.gz
+tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-origBrain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-2_desc-brain_mask.nii.gz
+tpl-WHS/tpl-WHS_res-2_atlas-v3_dseg.nii.gz	tpl-WHS/tpl-WHS_res-2_desc-tissues_dseg.nii.gz
+tpl-WHS/tpl-WHS_res-2_desc-brain_probseg.nii.gz	tpl-WHS/tpl-WHS_res-2_label-brain_probseg.nii.gz
 tpl-fsaverage/tpl-fsaverage_dseg.tsv	tpl-fsaverage/tpl-fsaverage_seg-aparc_dseg.tsv
 tpl-onavg/tpl-onavg_hemi-L_den-10k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-L_den-10k_desc-cortex_mask.label.gii
 tpl-onavg/tpl-onavg_hemi-L_den-164k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-L_den-164k_desc-cortex_mask.label.gii
