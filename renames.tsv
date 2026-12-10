@@ -48,6 +48,13 @@ tpl-MNIInfant/cohort-6/tpl-MNIInfant_cohort-6_from-MNI152NLin6Asym_xfm.h5	tpl-MN
 tpl-MNIInfant/cohort-7/tpl-MNIInfant_cohort-7_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-7/tpl-MNIInfant_cohort-7_from-MNI152NLin6Asym_mode-image_xfm.h5
 tpl-MNIInfant/cohort-8/tpl-MNIInfant_cohort-8_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-8/tpl-MNIInfant_cohort-8_from-MNI152NLin6Asym_mode-image_xfm.h5
 tpl-MNIInfant/cohort-9/tpl-MNIInfant_cohort-9_from-MNI152NLin6Asym_xfm.h5	tpl-MNIInfant/cohort-9/tpl-MNIInfant_cohort-9_from-MNI152NLin6Asym_mode-image_xfm.h5
+tpl-MouseIn/tpl-MouseIn_res-1_atlas-CCFv3_desc-DC_dseg.nii.gz	tpl-MouseIn/tpl-MouseIn_atlas-CCFv3_seg-v1_res-1_dseg.nii.gz
+tpl-MouseIn/tpl-MouseIn_res-1_desc-CSF_probseg.nii.gz	tpl-MouseIn/tpl-MouseIn_res-1_label-CSF_probseg.nii.gz
+tpl-MouseIn/tpl-MouseIn_res-1_desc-GM_probseg.nii.gz	tpl-MouseIn/tpl-MouseIn_res-1_label-GM_probseg.nii.gz
+tpl-MouseIn/tpl-MouseIn_res-1_desc-WM_probseg.nii.gz	tpl-MouseIn/tpl-MouseIn_res-1_label-WM_probseg.nii.gz
+tpl-MouseIn/tpl-MouseIn_res-1_desc-brain_mask.nii.gz	tpl-MouseIn/tpl-MouseIn_res-3_desc-brain_mask.nii.gz
+tpl-MouseIn/tpl-MouseIn_res-1_inv-1_MP2RAGE.nii.gz	tpl-MouseIn/tpl-MouseIn_inv-1_res-1_MP2RAGE.nii.gz
+tpl-MouseIn/tpl-MouseIn_res-1_inv-2_MP2RAGE.nii.gz	tpl-MouseIn/tpl-MouseIn_inv-2_res-1_MP2RAGE.nii.gz
 tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_T1w.nii.gz	tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_res-1_T1w.nii.gz
 tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_atlas-WHS_desc-Cerebrum3TissueLabels_dseg.nii.gz	tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_res-1_desc-tissues_dseg.nii.gz
 tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_desc-CSF_probseg.nii.gz	tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_res-1_label-CSF_probseg.nii.gz
