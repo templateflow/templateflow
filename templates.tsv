@@ -1,10 +1,10 @@
 template_id	description	species	license	cohorts	atlases
-tpl-dhcpAsym	Neonatal cortical surface atlas using Multimodal Surface Matching in the Developing Human Connectome Project (2018)	Homo sapiens	CC BY 4.0	9	n/a
+tpl-dhcpAsym	Neonatal cortical surface atlas using Multimodal Surface Matching in the Developing Human Connectome Project (2018)	Homo sapiens	CC-BY-4.0	9	n/a
 tpl-dhcpSym	dhcpSym spatiotemporal cortical surface atlas	Homo sapiens	CC-BY-4.0	17	n/a
-tpl-dhcpVol	Unbiased and temporally consistent morphological atlas of neonatal brain development	Homo sapiens	CC-BY 4.0	9	n/a
+tpl-dhcpVol	Unbiased and temporally consistent morphological atlas of neonatal brain development	Homo sapiens	CC-BY-4.0	9	n/a
 tpl-Fischer344	MRI-Derived Neuroanatomical Atlas of the Fischer 344 Rat Brain	Rattus norvegicus	CC-BY-4.0	n/a	["Goerzen2020"]
 tpl-fsaverage	FreeSurfer's fsaverage template	Homo sapiens	See LICENSE file	n/a	["Desikan2006", "Destrieux2005", "Destrieux2009", "Lausanne2018", "Sabuncu2011", "Schaefer2018", "Yeo2011", "brainnetome"]
-tpl-fsLR	HCP Pipelines' fsLR template	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-fsLR	HCP Pipelines' fsLR template	Homo sapiens	LicenseRef-HCPpipelines	n/a	n/a
 tpl-MNI152Lin	Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
 tpl-MNI152NLin2009aAsym	ICBM 152 Nonlinear Asymmetrical template version 2009a	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
 tpl-MNI152NLin2009aSym	ICBM 152 Nonlinear Symmetrical template version 2009a	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
