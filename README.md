@@ -16,6 +16,13 @@ The framework combines an open database with software for access, management, an
 
 Please visit www.templateflow.org for a more comprehensive description of this project. News and some discussions take place at [the Nipy discourse platform](https://nipy.discourse.group/c/nipreps/9).
 
+### Shared documents
+`docs/atlases/<label>.md` describes each atlas that two or more templates hold.
+Each template's own page on such an atlas covers its files and license, and points here with a TemplateFlow URI, `tf::docs/atlases/<label>.md` (a path from the Archive's root, as BIDS URIs name files of a dataset).
+
+`docs/licenses/` holds the texts of the SPDX-listed licenses that templates apply to some of their files and whose text names no copyright holder (CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0).
+A template's LICENSE, and any other license text, stay in the template.
+
 ### Vision
 The rationale behind *TemplateFlow* and how we envision it as a fundamental instrument to neuroimaging studies is presented in our preprint:
 
@@ -24,6 +31,6 @@ The rationale behind *TemplateFlow* and how we envision it as a fundamental inst
 ### Acknowledgments
 
 This work is steered and maintained by the [NiPreps Community](https://www.nipreps.org).
-The development of this framework is supported the NIMH (RF1MH121867, RAP, OE).
+The development of this framework is supported by the NIMH (RF1MH121867, RAP, OE).
 
 Thanks to the [DataLad](https://datalad.org) developers, as we rely on their wonderful tool for the management of the *TemplateFlow Archive*.
