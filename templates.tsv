@@ -5,7 +5,7 @@ tpl-dhcpVol	Unbiased and temporally consistent morphological atlas of neonatal b
 tpl-Fischer344	MRI-Derived Neuroanatomical Atlas of the Fischer 344 Rat Brain	Rattus norvegicus	CC-BY-4.0	n/a	["Goerzen2020"]
 tpl-fsaverage	FreeSurfer's fsaverage template	Homo sapiens	LicenseRef-FreeSurfer	n/a	["Desikan2006", "Destrieux2005", "Destrieux2009", "Lausanne2018", "Sabuncu2011", "Schaefer2018", "Yeo2011", "brainnetome"]
 tpl-fsLR	HCP Pipelines' fsLR template	Homo sapiens	LicenseRef-HCPpipelines	n/a	n/a
-tpl-MNI152Lin	Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model	Homo sapiens	See LICENSE file	n/a	n/a
+tpl-MNI152Lin	Linear ICBM Average Brain (ICBM152) Stereotaxic Registration Model	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
 tpl-MNI152NLin2009aAsym	ICBM 152 Nonlinear Asymmetrical template version 2009a	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
 tpl-MNI152NLin2009aSym	ICBM 152 Nonlinear Symmetrical template version 2009a	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a
 tpl-MNI152NLin2009bAsym	ICBM 152 Nonlinear Asymmetrical template version 2009b	Homo sapiens	LicenseRef-HPND-MNI	n/a	n/a

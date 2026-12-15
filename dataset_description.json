@@ -2,7 +2,7 @@
   "Name": "TemplateFlow",
   "BIDSVersion": "1.11.0",
   "DatasetType": "derivative",
-  "TemplateFlowVersion": "1.0.0",
+  "TemplateFlowVersion": "2.0.0",
   "License": "LicenseRef-TemplateFlow-PerTemplate",
   "GeneratedBy": [
     {
