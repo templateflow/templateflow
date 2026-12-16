@@ -5,32 +5,94 @@ on:
     branches: [ tpl-intake ]
     paths: [ tpl-*.toml ]
 
+# One intake at a time, and none cancelled: each creates repositories and waits for their sync
+concurrency:
+  group: intake
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   New-Submission:
-    if: "startsWith(github.event.head_commit.message, 'Merge pull request')"
     runs-on: ubuntu-26.04
 
     steps:
     - uses: actions/checkout@v7
-    - name: Extract the new template ID
+      with:
+        fetch-depth: 2
+    - name: Find the merged pull request and check its toml
+      id: submission
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        SHA: ${{ github.sha }}
       run: |
-        HEAD_BRANCH=$( git log -m -1 --name-only | grep "Merge pull" | sed 's+^ *Merge pull request #[0-9]* from .*/pr/++g' )
-        if [[ "$HEAD_BRANCH" == "" ]]; then
-          echo "ERROR: could not parse the head branch of merge commit."
+        # The tomls this commit adds or changes (a merge: against the branch it merged into)
+        mapfile -t tomls < <(git diff --name-only --diff-filter=AM HEAD^1 HEAD -- 'tpl-*.toml' \
+          | grep -E '^tpl-[A-Za-z0-9]+\.toml$' || true)
+        if (( ${#tomls[@]} == 0 )); then
+          echo "::notice::No tpl-<ID>.toml added or changed: nothing to take in"
+          exit 0
+        fi
+        if (( ${#tomls[@]} > 1 )); then
+          echo "::error::One template at a time: ${SHA} adds or changes ${tomls[*]}"
           exit 1
         fi
-        echo "Starting intake of ${HEAD_BRANCH}"
-        TEMPLATE_ID=${HEAD_BRANCH#*/}
+        # The pull request whose merge made this commit (a direct push has none)
+        pr=""
+        for attempt in 1 2 3; do
+          pr=$(gh api "repos/${REPO}/commits/${SHA}/pulls" --jq \
+            '[.[] | select(.merged_at != null and .base.ref == "tpl-intake")] | first | .number // empty') || pr=""
+          [[ -n "${pr}" ]] && break
+          sleep $(( attempt * 10 ))
+        done
+        if [[ -z "${pr}" ]]; then
+          echo "::error::${SHA} adds ${tomls[0]} but is not the merge of a pull request into tpl-intake"
+          exit 1
+        fi
+        # [github] user (a GitHub login) is required; [github] commit (a full SHA) is optional
+        python3 -I - "${tomls[0]}" << 'EOF'
+        import re
+        import sys
+        import tomllib
 
-        echo "TEMPLATE_ID=${TEMPLATE_ID}" >> ${GITHUB_ENV}
+        name = sys.argv[1]
+        try:
+            with open(name, 'rb') as f:
+                data = tomllib.load(f)
+        except (OSError, tomllib.TOMLDecodeError) as exc:
+            print(f'::error::{name}: {exc}')
+            sys.exit(1)
+        problems = []
+        if set(data) - {'github'}:
+            problems.append(f'unknown tables or keys: {sorted(set(data) - {"github"})}')
+        github = data.get('github')
+        if not isinstance(github, dict):
+            problems.append('there is no [github] table')
+            github = {}
+        if set(github) - {'user', 'commit'}:
+            problems.append(f'unknown keys in [github]: {sorted(set(github) - {"user", "commit"})}')
+        user = github.get('user')
+        if not isinstance(user, str) or not re.fullmatch(r'[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}', user):
+            problems.append('[github] user must be a GitHub login')
+        commit = github.get('commit')
+        if commit is not None and not (isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}', commit)):
+            problems.append('[github] commit must be a full commit SHA (40 hexadecimal digits)')
+        for problem in problems:
+            print(f'::error::{name}: {problem}')
+        sys.exit(1 if problems else 0)
+        EOF
+        echo "Starting the intake of ${tomls[0]%.toml} (templateflow/templateflow#${pr})"
+        echo "template=${tomls[0]%.toml}" >> "${GITHUB_OUTPUT}"
+        echo "pr=${pr}" >> "${GITHUB_OUTPUT}"
     - name: "Run intake action"
+      if: steps.submission.outputs.template != ''
       uses: templateflow/actions-intake@main
       env:
-        SSH_PRIVATE_KEY: ${{ secrets.NIPREPS_BOT_SSH_KEY }}
-        GITHUB_USER: nipreps-bot
+        TEMPLATE_ID: ${{ steps.submission.outputs.template }}
+        PR_NUMBER: ${{ steps.submission.outputs.pr }}
+        SSH_PRIVATE_KEY: ${{ secrets.TEMPLATEFLOW_SSH_KEY }}
         GITHUB_TOKEN: ${{ secrets.NIPREPS_BOT_PAT }}
-        DATALAD_github_token: ${{ secrets.NIPREPS_BOT_PAT }}
-        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         GIN_TOKEN: ${{ secrets.GIN_TOKEN }}
-
